@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  hexadb:
+    image: mongo:6
+    container_name: hexadb-mongodb
+    ports:
+      - 38017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: hexadb
+    volumes:
+      - ./db-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - ./db-data:/data/db
